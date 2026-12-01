@@ -39,26 +39,33 @@ abstract class Cihaz
 
 interface IAyarlanabilir
 {
-
+    void Ayarla(float val) { }
 }
 
 class Lamba : Cihaz, IAyarlanabilir
 {
     public Lamba(string kimlik ,string ad) : base(kimlik,ad) { }
     private float parlaklık = 50;
-    public float Parlaklık
+    
+    public void Ayarla(float val)
     {
-        get;
-        set 
+        if (AcikMi)
         {
-            if ( value < 0 || value>100)
+            if (val < 0 || val > 100)
             {
-                throw new ArgumentException("Atama yapılamaz");
+                throw new ArgumentException("Gecerli degler degil.");
+
             }
             else
             {
-                parlaklık =(value);
+                parlaklık = val;
             }
+        }
+        else
+        {
+            Console.WriteLine("Cihaz acik degil!");
+            Console.WriteLine("Kapali cihaz ayarlanamaz");
+            Console.WriteLine();
         }
     }
 
@@ -67,26 +74,32 @@ class Lamba : Cihaz, IAyarlanabilir
 class Klima : Cihaz ,IAyarlanabilir
 {
     public Klima(string kimlik, string ad) : base(kimlik, ad) { }
-    private float hedefsicaklik;
-    public float Hedefsicaklik
+    private float hedefsicaklik= 24;
+
+    public void Ayarla(float val)
     {
-        get;
-      
-        set
+        if (AcikMi)
         {
-            if (value < 16 || value > 30)
+            if (val < 16 || val > 30)
             {
-                throw new ArgumentException("Atama yapılamaz");
+                throw new ArgumentException("Gecerli degler degil.");
+
             }
             else
             {
-                hedefsicaklik =value;
+                hedefsicaklik = val;
             }
         }
+        else
+        {
+            Console.WriteLine("Cihaz acik degil!");
+            Console.WriteLine("Kapali cihaz ayarlanamaz");
+            Console.WriteLine();
+        }
     }
-
-
 }
+
+
 
 class GuvenlikSistemi : Cihaz
 {
@@ -246,66 +259,6 @@ class Program
 
     public static void CihazAyarla(List<Cihaz> cihazlar)
     {
-        bool bulundu = false;
-        Cihaz icihaz = null;
-
-        Console.WriteLine();
-        Console.WriteLine("Cihaz kimligini giriniz: ");
-        string k = Console.ReadLine();
-        foreach (Cihaz cihaz in cihazlar)
-        {
-            if (cihaz.Kimlik == k)
-            {
-                bulundu = true;
-                icihaz = cihaz;
-                break;
-            }
-        }
-        if (bulundu) 
-        {
-            if (icihaz.AcikMi == false)
-            {
-                Console.WriteLine("Kapali bir cihaz ayarlanamaz");
-                Console.WriteLine();
-
-            }
-            else
-            {
-                if (icihaz is IAyarlanabilir)
-                {
-                    if (icihaz is Lamba)
-                    {
-                        Lamba cihaz = (Lamba)icihaz;
-                        Console.WriteLine("Lamba icin ayarlamak istediginiz yeni yuzdeligi giriniz:");
-                        string sparlaklık = Console.ReadLine();
-                        if (string.IsNullOrWhiteSpace(sparlaklık))
-                        {
-                            Console.WriteLine("Ayarlanan deger bos birakilamaz!");
-                            Console.WriteLine();
-                        }
-                        else
-                        {
-                            cihaz.Parlaklık = float.Parse(sparlaklık);
-                        }
-
-                    }
-                    else if (icihaz is Klima)
-                    {
-
-                    }
-                }
-                else
-                {
-                    Console.WriteLine("Secilen cihaz ayarlanabilir bir cihaz degildir.");
-                    Console.WriteLine();
-                }
-            }
-        }
-        else
-        {
-            Console.WriteLine("Girilen kimlikte cihaz bulunamadı.");
-            Console.WriteLine();
-        }
         return;
     }
 
